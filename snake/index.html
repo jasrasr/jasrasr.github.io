@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contribution Snake · @jasrasr</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#04070e;color:#f6f8ff;font:clamp(12px,3.4vw,16px) monospace;display:grid;place-items:center;min-height:100svh;padding:10px}
+main{text-align:center;width:min(100%,660px,78svh);background:#0a111f;border:2px solid #22334d;border-radius:22px;padding:clamp(10px,2vh,22px)}
+a,b{color:#60fac0;text-decoration:none}
+a:hover{text-decoration:underline}
+h1{font:bold clamp(24px,5vw,36px)/1 monospace;letter-spacing:-.055em;margin:12px 0 18px;text-shadow:0 3px #36425a}
+section{display:flex;justify-content:center;font-weight:bold}
+section span{padding:0 4%;white-space:nowrap}
+section span+span{border-left:2px solid #53607a}
+canvas{display:block;width:100%;margin:16px auto;border:2px solid #2b3953;border-radius:10px;padding:4px;touch-action:none}
+button{background:#60fac0;color:#03141b;border:0;border-radius:9px;font:bold 1.15em monospace;padding:12px 24px;min-width:190px;cursor:pointer}
+button:hover{background:#91ffd6}
+p{margin:14px 0 0;color:#c6d3e6;line-height:1.5}
+small{display:block;color:#99abc7;margin-top:10px}
+kbd{border:1px solid #586882;border-bottom-width:2px;padding:2px 5px;border-radius:5px}
+#touch{display:none}
+@media(pointer:coarse),(max-width:540px){#touch{display:block}#keys{display:none}main{width:min(100%,620px)}}
+</style>
+<main>
+<a href="https://github.com/jasrasr">@jasrasr</a>
+<h1>Contribution Snake</h1>
+<section><span>Score <b id="score">0</b></span><span>Best <b id="best">0</b></span><span>Level <b id="level">1</b></span></section>
+<canvas width="840" height="680" aria-label="Steer the blue snake through green contribution days. Avoid the walls and your tail."></canvas>
+<button disabled>Loading…</button>
+<p id="keys"><kbd>↑ ↓ ← →</kbd> or WASD · <kbd>Space</kbd> Pause · <kbd>R</kbd> Restart</p>
+<p id="touch">Swipe on the board to steer</p>
+<p id="status" role="status">Eat green days for points. Avoid walls and your tail.</p>
+<small id="source"></small>
+</main>
+<script src="game.js"></script>
+</html>
