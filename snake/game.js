@@ -4,7 +4,7 @@ const W = 21, N = W * 17, center = 178;
 const cells = Array.from({length:N}, (_,i) => i);
 const food = new Map();
 let days, nextDays, deck, snake, direction, turns, score, level, timer, state;
-let best = 0;
+let best = 0, previousBest = 0;
 try { best = Number(localStorage.snakeBest) || 0; } catch {}
 $('#best').textContent = best;
 
@@ -60,6 +60,7 @@ function reset() {
   snake = [center, center-1, center-2];
   direction = 1;
   turns = [];
+  previousBest = best;
   score = 0;
   level = 1;
   food.clear();
@@ -98,6 +99,7 @@ function finish(message) {
   state = 'over';
   button.textContent = '↻ Play again';
   $('#status').textContent = message + ' · Score ' + score;
+  recordRun();
 }
 
 function schedule() {
@@ -137,6 +139,7 @@ function toggle() {
     return;
   }
   if (state === 'over') reset();
+  document.querySelector('#submitScore').hidden = true;
   state = 'running';
   button.textContent = 'Ⅱ Pause';
   schedule();
@@ -149,6 +152,7 @@ function steer(d) {
 }
 const keys = {arrowup:-W,w:-W,arrowdown:W,s:W,arrowright:1,d:1,arrowleft:-1,a:-1};
 document.addEventListener('keydown',e => {
+  if (e.target.closest('input,form,details')) return;
   if (e.ctrlKey || e.metaKey || e.altKey || !state) return;
   const key = e.key.toLowerCase();
   if (!(key in keys) && key !== ' ' && key !== 'r') return;

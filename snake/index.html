@@ -21,6 +21,23 @@ small{display:block;color:#99abc7;margin-top:10px}
 kbd{border:1px solid #586882;border-bottom-width:2px;padding:2px 5px;border-radius:5px}
 #touch{display:none}
 @media(pointer:coarse),(max-width:540px){#touch{display:block}#keys{display:none}main{width:min(100%,620px)}}
+body{align-items:start}
+main{width:min(100%,660px,69svh);min-width:0}
+details,form{border-top:1px solid #334361;margin-top:12px;padding-top:10px}
+summary{cursor:pointer;color:#60fac0;padding:6px;font-weight:bold}
+form button,details button,input{min-width:0;padding:8px;font:inherit;border-radius:6px}
+input{width:5em;background:#141f35;border:1px solid #60fac0;color:white;text-transform:uppercase}
+label{display:block;margin-bottom:8px}
+.totals{display:flex;flex-wrap:wrap;justify-content:space-around;gap:10px;margin:12px auto}
+.totals b{display:block;font-size:1.3em}
+table{width:100%;border-collapse:collapse;font-size:.86em}
+th,td{border-bottom:1px solid #263653;padding:8px 2px}
+th{color:#acc1dc}
+h2{font-size:1.1em;margin:20px auto 6px}
+.scroll{max-height:320px;overflow:auto}
+#postMessage,#warning,#connection{font-size:.86em;color:#bfd2ea}
+#postMessage:not(:empty){padding:10px}
+@media(max-width:540px),(pointer:coarse){main{width:min(100%,620px)}}
 </style>
 <main>
 <a href="https://github.com/jasrasr">@jasrasr</a>
@@ -32,6 +49,31 @@ kbd{border:1px solid #586882;border-bottom-width:2px;padding:2px 5px;border-radi
 <p id="touch">Swipe on the board to steer</p>
 <p id="status" role="status">Eat green days for points. Avoid walls and your tail.</p>
 <small id="source"></small>
+<form hidden id="submitScore">
+<label id="postLabel" for="initials"></label>
+<input id="initials" placeholder="ABC" aria-label="Player initials" maxlength="3" pattern="[A-Za-z]{1,3}" required autocomplete="off">
+<button id="send">Post</button>
+<small>Public initials, score, level and submission time</small>
+</form>
+<div id="postMessage" role="status"></div>
+<details id="stats">
+<summary>🏆 Scores &amp; lifetime stats</summary>
+<div class="totals">
+<span>Games<b id="games"></b></span><span>Points<b id="points"></b></span>
+<span>Average<b id="average"></b></span><span>Top level<b id="highest"></b></span>
+<span>Longest<b id="longest"></b></span>
+</div>
+<p id="warning">Completed games in this browser. Times are local.</p>
+<h2>Personal top 10</h2>
+<p id="empty">Finish a game to save your first score.</p>
+<table><thead><tr><th>#</th><th>Score</th><th>Level</th><th>Length</th><th>Finished</th></tr></thead><tbody id="top"></tbody></table>
+<details id="archive"><summary id="historyCount"></summary>
+<div class="scroll"><table><thead><tr><th>#</th><th>Score</th><th>Level</th><th>Length</th><th>Finished</th></tr></thead><tbody id="history"></tbody></table></div></details>
+<div id="globalBoard"><h2>Global top 10 <button id="refresh">Refresh</button></h2>
+<small>Player-submitted scores · ranked by points</small>
+<p id="connection" role="status"></p>
+<table><thead><tr><th>#</th><th>Name</th><th>Score</th><th>Level</th><th>Posted</th></tr></thead><tbody id="world"></tbody></table></div>
+</details>
 </main>
-<script src="game.js"></script>
+<script src="game.js?v=2"></script><script src="records.js?v=2"></script>
 </html>
