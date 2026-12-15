@@ -1,4 +1,4 @@
-const endpoint = null; // Enable after confirming the public API deployment.
+const endpoint = 'https://jasr.me/github/snake-scores/';
 let runs = [], savedOK = true, shared = [], pending = false;
 try {
   runs = JSON.parse(localStorage.snakeRuns || '[]');
@@ -58,7 +58,7 @@ function recordRun() {
 }
 
 function offer(run) {
-  $('#submitScore').hidden = !endpoint || !run.score || !!run.sent;
+  $('#submitScore').hidden = !run.score || !!run.sent;
   $('#postLabel').textContent = 'Post '+run.score+' points publicly';
   $('#postMessage').textContent = '';
 }
@@ -116,5 +116,4 @@ if (state === 'ready') previousBest = best;
 if (location.hash === '#first-run-983') history.replaceState(null,'',location.pathname);
 personal();
 if (runs.length) offer(runs.at(-1));
-if (endpoint) leaderboard();
-else document.querySelector('#globalBoard').hidden = true;
+leaderboard();
